@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Tela Fechada
+- App ported from Bolt; the whole TV experience lives in src/components (TelaFechada.tsx is the page). Why: one-page app, keeps route file thin.
+- Retro styles are plain CSS classes in src/tv.css, imported from src/styles.css. Why: hand-tuned CRT look ported as-is.
+- Suggestions are sent via the `enviar_sugestao` database function (insert-only table, rate limit). Why: visitors never read others' messages.
