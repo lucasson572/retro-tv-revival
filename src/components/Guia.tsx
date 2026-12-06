@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import ConsoleArt from '@/components/ConsoleArt';
 import { useEffect, useMemo, useState } from 'react';
 import {
   DESENHOS,
@@ -68,23 +70,23 @@ export default function Guia({
   if (!open) return null;
 
   return (
-    <div className="absolute inset-0 z-50 guide-bg overflow-y-auto">
+    <div className="tv-guide guide-bg" role="dialog" aria-label="Guia de programação">
       <div className="min-h-full flex flex-col p-3 sm:p-6">
         {/* Cabeçalho do guia */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="guide-header">
           <span
-            className="guide-title text-lg sm:text-2xl tracking-widest"
+            className="guide-title guide-heading"
             style={{ textShadow: '0 0 8px currentColor' }}
           >
             GUIA DE PROGRAMAÇÃO
           </span>
-          <button
+          <Button variant="retro" size="retro"
             type="button"
             onClick={onFechar}
             className="guide-btn px-3 py-1 text-xs sm:text-sm"
           >
             FECHAR
-          </button>
+          </Button>
         </div>
 
         {/* Abas */}
@@ -97,7 +99,7 @@ export default function Guia({
               ['fita', `FITA GRAVADA (${gravacoes.length})`],
             ] as const
           ).map(([id, label]) => (
-            <button
+            <Button variant="retro" size="retro"
               key={id}
               type="button"
               onClick={() => setAba(id)}
@@ -106,7 +108,7 @@ export default function Guia({
               }`}
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -122,7 +124,7 @@ export default function Guia({
                 A programação aleatória toca episódios e vinhetas em sequência
                 infinita, um atrás do outro, como uma tarde de TV nos anos 90.
               </p>
-              <button
+              <Button variant="retro" size="retro"
                 type="button"
                 onClick={() => {
                   onModoAleatorio();
@@ -131,7 +133,7 @@ export default function Guia({
                 className="guide-btn guide-btn-active px-6 py-2 text-xs sm:text-sm"
               >
                 ▶ SINTONIZAR TV ALEATÓRIA
-              </button>
+              </Button>
             </div>
           )}
 
@@ -141,7 +143,7 @@ export default function Guia({
               {/* Filtro por emissora */}
               <div className="flex gap-2 mb-4 flex-wrap">
                 {EMISSORAS.map((e) => (
-                  <button
+                  <Button variant="retro" size="retro"
                     key={e}
                     type="button"
                     onClick={() => {
@@ -153,7 +155,7 @@ export default function Guia({
                     }`}
                   >
                     {e}
-                  </button>
+                  </Button>
                 ))}
               </div>
 
@@ -161,7 +163,7 @@ export default function Guia({
               <ul className="space-y-1.5">
                 {desenhosFiltrados.map((d) => (
                   <li key={d.id}>
-                    <button
+                    <Button variant="retro" size="retro"
                       type="button"
                       onClick={() =>
                         setDesenhoAberto(desenhoAberto === d.id ? null : d.id)
@@ -177,26 +179,26 @@ export default function Guia({
                       <span className="guide-body text-[10px] opacity-70">
                         {desenhoAberto === d.id ? '▲' : `▼ ${d.episodios.length} EP.`}
                       </span>
-                    </button>
+                    </Button>
 
                     {/* Episódios do desenho selecionado */}
                     {desenhoAberto === d.id && (
                       <ul className="mt-1 ml-3 sm:ml-5 space-y-1">
                         {d.episodios.map((ep, i) => (
                           <li key={ep.id}>
-                            <button
+                            <Button variant="retro" size="retro"
                               type="button"
                               onClick={() => {
                                 onAssistir(ep, d.episodios);
                                 onFechar();
                               }}
-                              className="guide-item guide-episode w-full text-left px-3 py-1.5 text-[10px] sm:text-xs"
+                              className="guide-item guide-body guide-episode w-full text-left px-3 py-1.5 text-[10px] sm:text-xs"
                             >
                               ▶ {ep.titulo}
                               <span className="opacity-40 ml-2">
                                 (próximo: {d.episodios[(i + 1) % d.episodios.length]?.titulo})
                               </span>
-                            </button>
+                            </Button>
                           </li>
                         ))}
                       </ul>
@@ -213,25 +215,26 @@ export default function Guia({
               {/* Filtro por console */}
               <div className="flex gap-2 mb-4 flex-wrap">
                 {CONSOLES.map((c) => (
-                  <button
+                  <Button variant="retro" size="retro"
                     key={c}
                     type="button"
                     onClick={() => setConsoleSel(c)}
-                    className={`guide-btn px-3 py-1 text-[10px] sm:text-xs ${
+                    className={`guide-btn console-filter px-3 py-1 text-[10px] sm:text-xs ${
                       consoleSel === c ? 'guide-btn-active' : ''
                     }`}
                   >
+                    <ConsoleArt console={c} />
                     {c}
-                  </button>
+                  </Button>
                 ))}
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {jogosFiltrados.map((j) => (
-                <button
+                <Button variant="retro" size="retro"
                   key={j.id}
                   type="button"
-                  onClick={() => onAlugarJogo(j)}
+                  onClick={() => { onAlugarJogo(j); onFechar(); }}
                   className="game-card text-left p-3 flex flex-col gap-1"
                   style={{ borderColor: j.cor }}
                 >
@@ -250,7 +253,7 @@ export default function Guia({
                   <span className="guide-body text-[9px] mt-auto opacity-70">
                     📀 ALUGAR
                   </span>
-                </button>
+                </Button>
               ))}
               </div>
               {jogosFiltrados.length === 0 && (
@@ -272,7 +275,7 @@ export default function Guia({
                 <ul className="space-y-1.5">
                   {gravacoes.map((g) => (
                     <li key={g.id}>
-                      <button
+                      <Button variant="retro" size="retro"
                         type="button"
                         onClick={() => {
                           onAssistirGravacao(g);
@@ -285,7 +288,7 @@ export default function Guia({
                           <span className="opacity-50 ml-2 text-[10px]">({g.desenho})</span>
                         </span>
                         <span className="guide-body text-[10px] opacity-70">FITA</span>
-                      </button>
+                      </Button>
                     </li>
                   ))}
                 </ul>

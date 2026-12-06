@@ -1,12 +1,15 @@
+import { Button } from '@/components/ui/button';
+import { CONSOLES } from '@/data/catalogo';
+import { gameSuggestion } from '@/lib/game-suggestion';
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { Bug, Lightbulb, Tv, X } from 'lucide-react';
+import { Bug, Gamepad2, Lightbulb, Tv, X } from 'lucide-react';
 import type { Console } from '@/data/catalogo';
 
 /* Botões e painéis do site (fora da TV): sugestões do site, sugestões de
    programas, objetivo do site e créditos de estúdios/emissoras e jogos. */
 
-type Painel = 'sugestao-site' | 'sugestao-programa' | 'objetivo' | 'creditos-tv' | 'creditos-jogos' | null;
+type Painel = 'sugestao-jogo' | 'sugestao-site' | 'sugestao-programa' | 'objetivo' | 'creditos-tv' | 'creditos-jogos' | null;
 
 const CATEGORIAS = ['Cartoon', 'Adult Swim', 'Nick'] as const;
 
@@ -20,21 +23,22 @@ export default function BotoesSite({
   return (
     <div className="mt-10 w-full max-w-3xl">
       <div className="flex flex-wrap justify-center gap-3">
-        <button type="button" className="site-btn" onClick={() => setPainel('sugestao-site')}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={() => setPainel('sugestao-site')}>
           <Lightbulb size={14} /> Sugestões do site
-        </button>
-        <button type="button" className="site-btn" onClick={() => setPainel('sugestao-programa')}>
+        </Button>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={() => setPainel('sugestao-programa')}>
           <Tv size={14} /> Sugestões de programas
-        </button>
-        <button type="button" className="site-btn" onClick={() => setPainel('objetivo')}>
+        </Button>
+        <Button variant="retro" size="retro" className="site-btn" onClick={() => setPainel('sugestao-jogo')}><Gamepad2 size={16} /> Sugestões de jogos</Button>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={() => setPainel('objetivo')}>
           Qual é o objetivo?
-        </button>
-        <button type="button" className="site-btn" onClick={() => setPainel('creditos-tv')}>
+        </Button>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={() => setPainel('creditos-tv')}>
           Créditos dos estúdios
-        </button>
-        <button type="button" className="site-btn" onClick={() => setPainel('creditos-jogos')}>
+        </Button>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={() => setPainel('creditos-jogos')}>
           Créditos dos jogos
-        </button>
+        </Button>
       </div>
 
       {painel === 'sugestao-site' && (
@@ -43,6 +47,7 @@ export default function BotoesSite({
       {painel === 'sugestao-programa' && (
         <PainelSugestaoPrograma consoleSelecionado={consoleSelecionado} onFechar={() => setPainel(null)} />
       )}
+      {painel === 'sugestao-jogo' && <PainelSugestaoJogo consoleSelecionado={consoleSelecionado} onFechar={() => setPainel(null)} />}
       {painel === 'objetivo' && (
         <PainelObjetivo onFechar={() => setPainel(null)} />
       )}
@@ -69,15 +74,15 @@ function Caixa({
 }) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/70">
-      <div className="site-panel w-full max-w-md p-5 relative">
-        <button
+      <div className="site-panel w-full max-w-md p-5 relative" role="dialog" aria-modal="true" aria-label={titulo}>
+        <Button variant="retro" size="retro"
           type="button"
           onClick={onFechar}
           className="absolute top-3 right-3 text-[#4b4f58] hover:text-[#22252b]"
           aria-label="Fechar"
         >
           <X size={16} />
-        </button>
+        </Button>
         <h3 className="site-panel-title mb-3 pr-6">{titulo}</h3>
         {children}
       </div>
@@ -134,14 +139,14 @@ function PainelSugestaoSite({ onFechar }: { onFechar: () => void }) {
             ['critica', 'Crítica'],
           ] as const
         ).map(([id, label]) => (
-          <button
+          <Button variant="retro" size="retro"
             key={id}
             type="button"
             onClick={() => setTipo(id)}
             className={`site-chip ${tipo === id ? 'site-chip-on' : ''}`}
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
       <textarea
@@ -163,17 +168,17 @@ function PainelSugestaoSite({ onFechar }: { onFechar: () => void }) {
         <p className="site-ok mb-2">Mensagem enviada. Obrigado!</p>
       )}
       <div className="flex justify-end gap-2">
-        <button type="button" className="site-btn" onClick={onFechar}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>
           Fechar
-        </button>
-        <button
+        </Button>
+        <Button variant="retro" size="retro"
           type="button"
           className="site-btn site-btn-primary"
           disabled={estado === 'enviando' || mensagem.trim().length < 5}
           onClick={enviar}
         >
           <Bug size={14} /> {estado === 'enviando' ? 'Enviando...' : 'Enviar'}
-        </button>
+        </Button>
       </div>
     </Caixa>
   );
@@ -225,14 +230,14 @@ function PainelSugestaoPrograma({
       </p>
       <div className="flex gap-2 mb-3">
         {CATEGORIAS.map((c) => (
-          <button
+          <Button variant="retro" size="retro"
             key={c}
             type="button"
             onClick={() => setCategoria(c)}
             className={`site-chip ${categoria === c ? 'site-chip-on' : ''}`}
           >
             {c}
-          </button>
+          </Button>
         ))}
       </div>
       <textarea
@@ -254,17 +259,17 @@ function PainelSugestaoPrograma({
         <p className="site-ok mb-2">Sugestão enviada. Obrigado!</p>
       )}
       <div className="flex justify-end gap-2">
-        <button type="button" className="site-btn" onClick={onFechar}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>
           Fechar
-        </button>
-        <button
+        </Button>
+        <Button variant="retro" size="retro"
           type="button"
           className="site-btn site-btn-primary"
           disabled={estado === 'enviando' || mensagem.trim().length < 5}
           onClick={enviar}
         >
           Enviar
-        </button>
+        </Button>
       </div>
     </Caixa>
   );
@@ -290,9 +295,9 @@ function PainelObjetivo({ onFechar }: { onFechar: () => void }) {
         fins lucrativos.
       </p>
       <div className="flex justify-end mt-4">
-        <button type="button" className="site-btn" onClick={onFechar}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>
           Entendi
-        </button>
+        </Button>
       </div>
     </Caixa>
   );
@@ -318,9 +323,9 @@ function PainelCreditosTV({ onFechar }: { onFechar: () => void }) {
         apenas links de demonstração até que as devidas permissões sejam obtidas.
       </p>
       <div className="flex justify-end mt-4">
-        <button type="button" className="site-btn" onClick={onFechar}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>
           Fechar
-        </button>
+        </Button>
       </div>
     </Caixa>
   );
@@ -349,10 +354,51 @@ function PainelCreditosJogos({ onFechar }: { onFechar: () => void }) {
         pertencem à Nintendo, Sony e Sega. Site de fãs, sem fins lucrativos.
       </p>
       <div className="flex justify-end mt-4">
-        <button type="button" className="site-btn" onClick={onFechar}>
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>
           Fechar
-        </button>
+        </Button>
       </div>
     </Caixa>
   );
+}
+
+function PainelSugestaoJogo({ consoleSelecionado, onFechar }: { consoleSelecionado: Console | null; onFechar: () => void }) {
+  const [consoleName, setConsoleName] = useState<Console>(consoleSelecionado && consoleSelecionado !== 'Todos' ? consoleSelecionado : 'PlayStation 1');
+  const [mensagem, setMensagem] = useState('');
+  const [email, setEmail] = useState('');
+  const [estado, setEstado] = useState<'idle' | 'enviando' | 'ok' | 'erro'>('idle');
+  const [erro, setErro] = useState('');
+  async function enviar(event: React.FormEvent) {
+    event.preventDefault();
+    setEstado('enviando');
+    try {
+      const { error } = await supabase.rpc('enviar_sugestao', gameSuggestion(consoleName, mensagem, email));
+      if (error) throw error;
+      setEstado('ok'); setMensagem(''); setEmail('');
+    } catch {
+      setErro('Não foi possível enviar. Confira o e-mail e, se acabou de enviar uma sugestão, espere um minuto.');
+      setEstado('erro');
+    }
+  }
+  return <Caixa titulo="Sugestões de jogos" onFechar={onFechar}>
+    <form onSubmit={enviar} className="space-y-3">
+      <label className="site-panel-body block">Console
+        <select className="site-input mt-1" value={consoleName} onChange={(e) => { const value = CONSOLES.find((c) => c === e.target.value); if (value) setConsoleName(value); }}>
+          {CONSOLES.filter((c) => c !== 'Todos').map((c) => <option key={c}>{c}</option>)}
+        </select>
+      </label>
+      <label className="site-panel-body block">Jogo ou sugestão
+        <textarea required minLength={5} maxLength={2000 - gameSuggestion(consoleName, '', '').p_mensagem.length} className="site-input mt-1" rows={3} placeholder="Ex.: Crash Team Racing" value={mensagem} onChange={(e) => { setMensagem(e.target.value); setEstado('idle'); }} />
+      </label>
+      <label className="site-panel-body block">E-mail (opcional)
+        <input type="email" className="site-input mt-1" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </label>
+      {estado === 'ok' && <p role="status" className="site-ok">Sugestão enviada. Obrigado!</p>}
+      {estado === 'erro' && <p role="alert" className="site-erro">{erro}</p>}
+      <div className="flex justify-end gap-2">
+        <Button variant="retro" size="retro" type="button" className="site-btn" onClick={onFechar}>Fechar</Button>
+        <Button variant="retro" size="retro" type="submit" className="site-btn site-btn-primary" disabled={estado === 'enviando' || mensagem.trim().length < 5}>{estado === 'enviando' ? 'Enviando...' : 'Enviar'}</Button>
+      </div>
+    </form>
+  </Caixa>;
 }

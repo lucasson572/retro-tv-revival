@@ -1,3 +1,6 @@
+import { Volume2, VolumeX } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useTVSounds } from '@/hooks/use-tv-sounds';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import TV, { type BotaoTV, type Marca, MARCAS } from '@/components/TV';
 import Guia, { type Gravacao } from '@/components/Guia';
@@ -28,6 +31,7 @@ function desenhoDoVideo(video: Episodio | null): string {
 type Modo = 'aleatorio' | 'episodio' | 'jogo';
 
 export default function TelaFechada() {
+  const sounds = useTVSounds();
   const [power, setPower] = useState(false);
   const [guiaAberto, setGuiaAberto] = useState(false);
   const [modo, setModo] = useState<Modo>('aleatorio');
@@ -56,8 +60,8 @@ export default function TelaFechada() {
     osdTimer.current = window.setTimeout(() => setOsdTemporario(null), tempo);
   }, []);
 
-  const sortearVideo = useCallback((): Episodio => {
-    return TODOS_OS_VIDEOS[Math.floor(Math.random() * TODOS_OS_VIDEOS.length)]!;
+  const sortearVideo = useCallback((): Episodio | null => {
+    return TODOS_OS_VIDEOS[Math.floor(Math.random() * TODOS_OS_VIDEOS.length)] ?? null;
   }, []);
 
   /** Liga a TV direto no Modo TV Aleatória. */
@@ -83,6 +87,8 @@ export default function TelaFechada() {
   /** Escolher episódio no catálogo: toca e depois segue a lista. */
   const assistirEpisodio = useCallback(
     (ep: Episodio, episodios: Episodio[]) => {
+      sounds.play('channel');
+      setPower(true);
       setModo('episodio');
       setJogo(null);
       setFilaEpisodios(episodios);
@@ -96,6 +102,8 @@ export default function TelaFechada() {
   /** Cartão de jogo na "tela" (locadora). */
   const alugarJogo = useCallback(
     (j: Jogo) => {
+      sounds.play('click');
+      setPower(true);
       setModo('jogo');
       setJogo(j);
       mostrarOsd('LOCADORA TELA FECHADA', 4000);
@@ -105,6 +113,8 @@ export default function TelaFechada() {
 
   /** Clicar num console da prateleira: abre a locadora já filtrada. */
   const abrirLocadora = useCallback((c: Console) => {
+    sounds.play('click');
+    setPower(true);
     setAbaGuia('locadora');
     setConsoleGuia(c);
     setConsoleSelecionado(c);
@@ -158,6 +168,7 @@ export default function TelaFechada() {
   /** Botões físicos do painel lateral. */
   const aoApertarBotao = useCallback(
     (botao: BotaoTV) => {
+      if (power || botao === 'power') sounds.play(botao === 'power' ? 'power' : botao === 'next' ? 'channel' : botao === 'rec' ? 'rec' : 'click');
       if (botao === 'power') {
         if (power) {
           setPower(false);
@@ -253,6 +264,7 @@ export default function TelaFechada() {
           osdTexto={osdTitulo}
           osdSubtitulo={osdSubtitulo}
           isMuted={mudo}
+          volume={volume}
           marca={marca}
           ajustes={ajustes}
           gravando={gravando}
@@ -260,6 +272,8 @@ export default function TelaFechada() {
           onBotao={aoApertarBotao}
           onEnded={aoTerminar}
           onAbrirFita={() => {
+            sounds.play('click');
+            setPower(true);
             setAbaGuia('fita');
             setConsoleGuia(null);
             setGuiaAberto(true);
@@ -324,6 +338,9 @@ export default function TelaFechada() {
             : 'Clique no botão LIGAR (⏻) do painel lateral para ligar a TV.'}
         </p>
 
+        <Button variant="retro" size="retro" className="site-btn sound-toggle" aria-label={sounds.enabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'} aria-pressed={sounds.enabled} title="Efeitos sonoros da TV" onClick={() => sounds.setEnabled(!sounds.enabled)}>
+          {sounds.enabled ? <Volume2 size={16} /> : <VolumeX size={16} />} Sons {sounds.enabled ? 'ligados' : 'desligados'}
+        </Button>
         <BotoesSite consoleSelecionado={consoleSelecionado} />
 
         <footer className="rodape-inspiracao z-10 mt-6 text-center">

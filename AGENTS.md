@@ -33,3 +33,7 @@ use the editor.
 - App ported from Bolt; the whole TV experience lives in src/components (TelaFechada.tsx is the page). Why: one-page app, keeps route file thin.
 - Retro styles are plain CSS classes in src/tv.css, imported from src/styles.css. Why: hand-tuned CRT look ported as-is.
 - Suggestions are sent via the `enviar_sugestao` database function (insert-only table, rate limit). Why: visitors never read others' messages.
+
+- Console illustrations live in a shared browser-safe component used by the shelf and guide; keep their model names sourced from the catalog to avoid mismatched filters.
+- Retro UI sounds use Web Audio only after a visitor interaction and respect the dedicated sound toggle; no server or external audio service is required.
+- Game suggestions use the existing site-suggestion RPC with a game/console prefix; preserve the existing privacy and rate limit instead of adding a parallel write path.

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Console, Episodio } from '@/data/catalogo';
+import { Button } from '@/components/ui/button';
+import ConsoleArt from '@/components/ConsoleArt';
+import { CONSOLES } from '@/data/catalogo';
 import type { Ajustes } from '@/components/PainelAjustes';
 
 export type BotaoTV =
@@ -21,6 +24,7 @@ interface TVProps {
   osdTexto: string;
   osdSubtitulo?: string | undefined;
   isMuted: boolean;
+  volume: number;
   marca: Marca;
   ajustes: Ajustes;
   gravando: boolean;
@@ -118,7 +122,7 @@ function Antena() {
 /** Fita cassete embaixo da TV: mostra quantos desenhos estão gravados. */
 function FitaCassete({ qtd, onClick }: { qtd: number; onClick: () => void }) {
   return (
-    <button
+    <Button variant="retro" size="retro"
       type="button"
       onClick={onClick}
       title="Abrir a fita de gravação"
@@ -137,7 +141,7 @@ function FitaCassete({ qtd, onClick }: { qtd: number; onClick: () => void }) {
         </span>
       </span>
       <span className="fita-badge">{qtd}</span>
-    </button>
+    </Button>
   );
 }
 
@@ -147,25 +151,13 @@ function PrateleiraConsoles({
 }: {
   onEscolher: (console: Console) => void;
 }) {
-  const itens: { nome: Console; cor: string; detalhe: string }[] = [
-    { nome: 'Mega Drive', cor: '#23272e', detalhe: '#4b5563' },
-    { nome: 'Nintendo 64', cor: '#3a4150', detalhe: '#9ca3af' },
-    { nome: 'Super Nintendo', cor: '#7d7d86', detalhe: '#d1d5db' },
-  ];
   return (
-    <div className="mt-4 flex items-end justify-center gap-4 sm:gap-8">
-      {itens.map((c) => (
-        <button
-          key={c.nome}
-          type="button"
-          onClick={() => onEscolher(c.nome)}
-          title={`Ver jogos de ${c.nome} na locadora`}
-          className="console-box"
-          style={{ background: c.cor }}
-        >
-          <span className="console-slot" style={{ background: c.detalhe }} />
-          <span className="console-label">{c.nome}</span>
-        </button>
+    <div className="console-shelf">
+      {CONSOLES.filter((c) => c !== 'Todos').map((c) => (
+        <Button variant="retro" size="retro" key={c} onClick={() => onEscolher(c)} title={`Ver jogos de ${c} na locadora`} className="console-choice">
+          <ConsoleArt console={c} />
+          <span className="console-label">{c === 'PlayStation 1' ? 'PS1 · PlayStation' : c}</span>
+        </Button>
       ))}
     </div>
   );
@@ -177,6 +169,7 @@ export default function TV({
   osdTexto,
   osdSubtitulo,
   isMuted,
+  volume,
   marca,
   ajustes,
   gravando,
@@ -203,6 +196,10 @@ export default function TV({
     return () => clearTimeout(t);
   }, [video]);
 
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.volume = volume / 10;
+  }, [volume, videoKey, power]);
+
   const botoes: { acao: BotaoTV; icone: string; titulo: string }[] = [
     { acao: 'power', icone: '⏻', titulo: 'Ligar / Desligar' },
     { acao: 'menu', icone: '☰', titulo: 'Menu / Guia' },
@@ -223,12 +220,11 @@ export default function TV({
     <div className="w-full max-w-5xl mx-auto">
       <Antena />
 
-      <div className="flex items-stretch">
+      <div className="tv-body">
         {/* Corpo da TV */}
-        <div className="tv-frame flex-1 min-w-0 p-3 sm:p-5 rounded-l-[28px] rounded-r-lg">
+        <div className="tv-frame">
           <div
-            className="relative w-full overflow-hidden bg-black"
-            style={{ borderRadius: '26px / 40px', aspectRatio: '4 / 3' }}
+            className="tv-screen"
           >
             {power ? (
               <>
@@ -270,7 +266,7 @@ export default function TV({
 
           {/* Marca da TV: clique alterna entre Tela Fechada e Abyss */}
           <div className="mt-2 flex items-center justify-center">
-            <button
+            <Button variant="retro" size="retro"
               type="button"
               onClick={onTrocarMarca}
               title="Clique para trocar a marca da TV"
@@ -291,25 +287,25 @@ export default function TV({
                   )}
                 </span>
               ))}
-            </button>
+            </Button>
           </div>
         </div>
 
         {/* Painel lateral de botões físicos */}
-        <div className="tv-side-panel flex flex-col items-center justify-center gap-2 sm:gap-3 px-2.5 sm:px-4 rounded-r-[28px]">
+        <div className="tv-side-panel">
           {botoes.map((b) => (
-            <button
+            <Button variant="retro" size="retro"
               key={b.acao}
               type="button"
               onClick={() => onBotao(b.acao)}
               title={b.titulo}
               aria-label={b.titulo}
-              className={`tv-button w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-[9px] sm:text-[10px] font-bold tracking-wide ${
+              className={`tv-button ${
                 b.acao === 'rec' && gravando ? 'rec-ativo' : ''
               } ${b.acao === 'rec' && !gravando ? 'rec-parado' : ''}`}
             >
               {b.icone}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
