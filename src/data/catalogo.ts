@@ -100,7 +100,7 @@ export const DESENHOS: Desenho[] = [
     emissora: 'Cartoon Network',
     ano: 1999,
     episodios: [
-      { id: 'ede-01', titulo: 'S1E1 - O Esquema do Dinheiro', url: V.bunny },
+      { id: 'ede-01', titulo: 'S1E1 - Os Intocáveis', url: 'https://archive.org/download/du-dudu-e-edu-1a-temporada-dublado-episodio-01-animes-online-1/Du%20Dudu%20e%20Edu%201%C2%AA%20Temporada%20Dublado%20Epis%C3%B3dio%2001%20-%20Animes%20Online%281%29.mp4' },
       { id: 'ede-02', titulo: 'S1E2 - Férias no Beco', url: V.dream },
       { id: 'ede-03', titulo: 'S1E3 - Máquina de Doces', url: V.blazes },
     ],
@@ -151,8 +151,9 @@ export const DESENHOS: Desenho[] = [
     ano: 1999,
     episodios: [
       { id: 'bobe-01', titulo: 'S1E1 - Precisa de Emprego / Ajudante de Cozinha', url: V.bunny },
-      { id: 'bobe-02', titulo: 'S1E2 - Águas-Vivas', url: V.dream },
-      { id: 'bobe-03', titulo: 'S1E3 - A Lula Molusco Enfurecida', url: V.blazes },
+      { id: 'bobe-02', titulo: 'S1E2 - Assoprador de Recife', url: 'https://archive.org/download/bob-1-d-1/Bob1%20-%20D12.mp4' },
+      { id: 'bobe-03', titulo: 'S1E3 - Chá em terra firme', url: 'https://archive.org/download/bob-1-d-1/Bob1%20-%20D13.mp4' },
+      { id: 'bobe-31a', titulo: 'S3E11 - Homem Sereia e Mexilhãozinho 3', url: 'https://archive.org/download/bob-esponja-3a-temporada-disco-1/Bob%20Esponja%20-%203%C2%AA%20Temporada%2C%20disco%20110.mp4'},
     ],
   },
   {
@@ -193,6 +194,7 @@ export const DESENHOS: Desenho[] = [
       { id: 'rs-01', titulo: 'S1E1 - O Grande Despertar de Stimpy', url: V.bunny },
       { id: 'rs-02', titulo: 'S1E2 - O Espaço do Stimpy', url: V.blazes },
       { id: 'rs-03', titulo: 'S1E3 - Robin Höek', url: V.sintel },
+      { id: 'rs-11', titulo: 'S2E1 - No Exercito / O homem torrada', url: 'https://github.com/lucasson572/retro-tv-revival/releases/download/%23renstimpy/Ren.Stimpy.-.No.Exercito.-.O.Homem.Torrada.1080p.1.mp4'},
     ],
   },
   {
