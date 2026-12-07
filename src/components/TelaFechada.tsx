@@ -348,7 +348,7 @@ export default function TelaFechada() {
           <a href="https://www.tv90.com.br/" target="_blank" rel="noopener noreferrer">TV90</a>
           <span aria-hidden>&amp;</span>
           <a href="https://www.myretrotvs.com/" target="_blank" rel="noopener noreferrer">My Retro TVs</a>
-          <p className="rodape-nota">Um projeto de fãs, feito com saudade da TV aberta dos anos 90 e 2000.</p>
+          <p className="rodape-nota">Um projeto de fãs, feito com saudade da TV fechada dos anos 90 e 2000.</p>
         </footer>
       </div>
     </div>
