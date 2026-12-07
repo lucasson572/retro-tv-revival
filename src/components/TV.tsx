@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Power } from 'lucide-react';
 import type { Console, Episodio } from '@/data/catalogo';
 import { Button } from '@/components/ui/button';
 import ConsoleArt from '@/components/ConsoleArt';
@@ -256,7 +257,7 @@ export default function TV({
                 )}
                 <OverlayTubo scanlines={ajustes.scanlines} />
                 {chuvisco && <Chuvisco />}
-                <OSD titulo={osdTexto} subtitulo={osdSubtitulo} />
+                {osdTexto && <OSD titulo={osdTexto} subtitulo={osdSubtitulo} />}
                 {children}
               </>
             ) : (
@@ -304,7 +305,7 @@ export default function TV({
                 b.acao === 'rec' && gravando ? 'rec-ativo' : ''
               } ${b.acao === 'rec' && !gravando ? 'rec-parado' : ''}`}
             >
-              {b.icone}
+              {b.acao === 'power' ? <Power size={20} aria-hidden="true" /> : b.icone}
             </Button>
           ))}
         </div>

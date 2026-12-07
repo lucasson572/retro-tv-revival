@@ -1,6 +1,7 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTVSounds } from '@/hooks/use-tv-sounds';
+import { useProgramTitle } from '@/hooks/use-program-title';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import TV, { type BotaoTV, type Marca, MARCAS } from '@/components/TV';
 import Guia, { type Gravacao } from '@/components/Guia';
@@ -50,6 +51,8 @@ export default function TelaFechada() {
   const [abaGuia, setAbaGuia] = useState<'aleatorio' | 'catalogo' | 'locadora' | 'fita' | null>(null);
   const [consoleSelecionado, setConsoleSelecionado] = useState<Console | null>(null);
   const [consoleGuia, setConsoleGuia] = useState<Console | null>(null);
+  const [selecaoEpisodio, setSelecaoEpisodio] = useState(0);
+  const tituloVisivel = useProgramTitle(video, power, selecaoEpisodio);
 
   const osdTimer = useRef<number | null>(null);
 
@@ -94,7 +97,8 @@ export default function TelaFechada() {
       setFilaEpisodios(episodios);
       setIndiceFila(Math.max(0, episodios.findIndex((e) => e.id === ep.id)));
       setVideo(ep);
-      mostrarOsd(ep.titulo, 4000);
+      setSelecaoEpisodio((selecao) => selecao + 1);
+      setOsdTemporario(null);
     },
     [mostrarOsd, playSound],
   );
@@ -231,17 +235,17 @@ export default function TelaFechada() {
   /** Texto exibido no mostrador verde (OSD): linha de cima é o desenho
    *  ou a locadora, linha de baixo é o episódio/jogo. */
   const osdTitulo =
-    modo === 'jogo' && jogo
+    osdTemporario ?? (modo === 'jogo' && jogo
       ? jogo.titulo
       : video
-        ? video.titulo
-        : 'SEM SINAL';
+        ? tituloVisivel ? video.titulo : ''
+        : 'SEM SINAL');
   const osdSubtitulo =
     osdTemporario
       ? undefined
       : modo === 'jogo' && jogo
         ? 'LOCADORA TELA FECHADA'
-        : video
+        : video && tituloVisivel
           ? desenhoDoVideo(video)
           : undefined;
 

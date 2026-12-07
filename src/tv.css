@@ -637,9 +637,11 @@
   .tv-side-panel { flex-direction: row; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 10px 8px; border-left: 3px solid #5c4a38; border-top: 0; border-radius: 0 0 18px 18px; }
   .tv-button { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; min-height: 36px; font-size: 10px; justify-self: center; }
   .tv-brand { font-size: 8px; }
-  .tv-guide { position: fixed; inset: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)); z-index: 80; border-radius: 8px; }
+  .tv-guide { position: absolute; inset: 0; border-radius: inherit; }
+  .tv-guide > div { padding: 8px; }
+  .tv-guide .guide-btn { padding: 4px 8px; min-height: 32px; font-size: 16px; }
   .guide-heading { font-size: 12px; }
-  .guide-header { position: sticky; top: 0; z-index: 1; background: var(--tv-glass); padding: 10px; }
+  .guide-header { position: sticky; top: -8px; z-index: 1; background: var(--tv-glass); padding: 6px 0; margin-bottom: 8px; }
   .console-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; max-width: 340px; }
   .console-art { max-width: 130px; }
   .fita-cassete { max-width: 100%; gap: 10px; padding: 10px; }

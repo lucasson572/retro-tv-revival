@@ -37,3 +37,4 @@ use the editor.
 - Console illustrations live in a shared browser-safe component used by the shelf and guide; keep their model names sourced from the catalog to avoid mismatched filters.
 - Retro UI sounds use Web Audio only after a visitor interaction and respect the dedicated sound toggle; no server or external audio service is required.
 - Game suggestions use the existing site-suggestion RPC with a game/console prefix; preserve the existing privacy and rate limit instead of adding a parallel write path.
+- Program-title visibility is managed by a shared timed hook keyed by playback and explicit selection; this resets the timer even when the same episode is selected again.
