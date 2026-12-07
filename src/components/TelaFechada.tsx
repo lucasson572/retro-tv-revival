@@ -31,7 +31,7 @@ function desenhoDoVideo(video: Episodio | null): string {
 type Modo = 'aleatorio' | 'episodio' | 'jogo';
 
 export default function TelaFechada() {
-  const sounds = useTVSounds();
+  const { enabled: soundsEnabled, setEnabled: setSoundsEnabled, play: playSound } = useTVSounds();
   const [power, setPower] = useState(false);
   const [guiaAberto, setGuiaAberto] = useState(false);
   const [modo, setModo] = useState<Modo>('aleatorio');
@@ -87,7 +87,7 @@ export default function TelaFechada() {
   /** Escolher episódio no catálogo: toca e depois segue a lista. */
   const assistirEpisodio = useCallback(
     (ep: Episodio, episodios: Episodio[]) => {
-      sounds.play('channel');
+      playSound('channel');
       setPower(true);
       setModo('episodio');
       setJogo(null);
@@ -96,31 +96,31 @@ export default function TelaFechada() {
       setVideo(ep);
       mostrarOsd(ep.titulo, 4000);
     },
-    [mostrarOsd],
+    [mostrarOsd, playSound],
   );
 
   /** Cartão de jogo na "tela" (locadora). */
   const alugarJogo = useCallback(
     (j: Jogo) => {
-      sounds.play('click');
+      playSound('click');
       setPower(true);
       setModo('jogo');
       setJogo(j);
       mostrarOsd('LOCADORA TELA FECHADA', 4000);
     },
-    [mostrarOsd],
+    [mostrarOsd, playSound],
   );
 
   /** Clicar num console da prateleira: abre a locadora já filtrada. */
   const abrirLocadora = useCallback((c: Console) => {
-    sounds.play('click');
+    playSound('click');
     setPower(true);
     setAbaGuia('locadora');
     setConsoleGuia(c);
     setConsoleSelecionado(c);
     setGuiaAberto(true);
     setAjustesAberto(false);
-  }, []);
+  }, [playSound]);
 
   /** Botão REC: grava (ou para de gravar) o desenho que está passando. */
   const alternarGravacao = useCallback(() => {
@@ -168,7 +168,7 @@ export default function TelaFechada() {
   /** Botões físicos do painel lateral. */
   const aoApertarBotao = useCallback(
     (botao: BotaoTV) => {
-      if (power || botao === 'power') sounds.play(botao === 'power' ? 'power' : botao === 'next' ? 'channel' : botao === 'rec' ? 'rec' : 'click');
+      if (power || botao === 'power') playSound(botao === 'power' ? 'power' : botao === 'next' ? 'channel' : botao === 'rec' ? 'rec' : 'click');
       if (botao === 'power') {
         if (power) {
           setPower(false);
@@ -218,7 +218,7 @@ export default function TelaFechada() {
         mostrarOsd(novo === 0 ? 'MUDO' : `VOLUME ${'■'.repeat(novo)}`);
       }
     },
-    [power, guiaAberto, ajustesAberto, modo, volume, alternarGravacao, ligar, aoTerminar, modoAleatorio, mostrarOsd],
+    [power, guiaAberto, ajustesAberto, modo, volume, alternarGravacao, ligar, aoTerminar, modoAleatorio, mostrarOsd, playSound],
   );
 
   // Sai do modo "jogo" voltando para a TV aleatória após alguns segundos
@@ -272,7 +272,7 @@ export default function TelaFechada() {
           onBotao={aoApertarBotao}
           onEnded={aoTerminar}
           onAbrirFita={() => {
-            sounds.play('click');
+            playSound('click');
             setPower(true);
             setAbaGuia('fita');
             setConsoleGuia(null);
@@ -338,8 +338,8 @@ export default function TelaFechada() {
             : 'Clique no botão LIGAR (⏻) do painel lateral para ligar a TV.'}
         </p>
 
-        <Button variant="retro" size="retro" className="site-btn sound-toggle" aria-label={sounds.enabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'} aria-pressed={sounds.enabled} title="Efeitos sonoros da TV" onClick={() => sounds.setEnabled(!sounds.enabled)}>
-          {sounds.enabled ? <Volume2 size={16} /> : <VolumeX size={16} />} Sons {sounds.enabled ? 'ligados' : 'desligados'}
+        <Button variant="retro" size="retro" className="site-btn sound-toggle" aria-label={soundsEnabled ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'} aria-pressed={soundsEnabled} title="Efeitos sonoros da TV" onClick={() => setSoundsEnabled(!soundsEnabled)}>
+          {soundsEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />} Sons {soundsEnabled ? 'ligados' : 'desligados'}
         </Button>
         <BotoesSite consoleSelecionado={consoleSelecionado} />
 

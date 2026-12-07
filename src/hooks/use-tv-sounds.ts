@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 export type SomTV = 'power' | 'channel' | 'click' | 'rec';
 
@@ -6,7 +6,7 @@ export type SomTV = 'power' | 'channel' | 'click' | 'rec';
 export function useTVSounds() {
   const context = useRef<AudioContext | null>(null);
   const [enabled, setEnabled] = useState(true);
-  const play = (sound: SomTV) => {
+  const play = useCallback((sound: SomTV) => {
     if (!enabled) return;
     try {
       const audio = context.current ?? new AudioContext();
@@ -41,6 +41,6 @@ export function useTVSounds() {
     } catch {
       // Um navegador sem áudio continua oferecendo todos os controles da TV.
     }
-  };
+  }, [enabled]);
   return { enabled, setEnabled, play };
 }

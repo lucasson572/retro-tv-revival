@@ -599,6 +599,7 @@
 .tv-guide .guide-btn { font-size: 18px; min-height: 36px; }
 .tv-guide .guide-item { min-height: 44px; }
 .guide-item, .game-card { overflow-wrap: anywhere; min-width: 0; }
+.tv-guide .guide-episode { display: block; }
 .guide-episode span { display: block; margin-left: 0; font-size: 16px; }
 .console-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 620px; margin: 20px auto 0; }
 .console-choice { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0; background: transparent; border: 0; transition: transform 0.15s; }
